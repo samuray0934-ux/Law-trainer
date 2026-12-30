@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр по праву</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:16px;line-height:1.5}
+button{display:block;width:100%;margin:8px 0;padding:12px;font-size:16px;text-align:left;border:1px solid #999;border-radius:8px;background:#fff;color:#000}
+.ok{background:#cdeccd}.no{background:#f4cccc}
+</style>
+</head>
+<body>
+<h1>Тренажёр по праву</h1>
+<p id="n"></p><h2 id="q"></h2><div id="a"></div>
+<button id="next" hidden>Дальше</button>
+<script>
+// q: вопрос, a: варианты, c: номер верного (с 0)
+const Q=[
+{q:"Когда принята Конституция Республики Узбекистан?",a:["31 августа 1991","8 декабря 1992","1 сентября 1991","30 апреля 2023"],c:1},
+{q:"Когда на референдуме принята новая редакция Конституции?",a:["8 декабря 2022","1 мая 2023","30 апреля 2023","9 июля 2023"],c:2},
+{q:"Из каких палат состоит Олий Мажлис?",a:["Законодательная палата и Сенат","Народная палата и Сенат","Нижняя палата и Совет","Одна палата"],c:0},
+{q:"Сколько депутатов в Законодательной палате?",a:["100","120","150","250"],c:2},
+{q:"На какой срок избирается Президент по действующей Конституции?",a:["4 года","5 лет","6 лет","7 лет"],c:3},
+{q:"С какого возраста гражданин имеет право голоса на выборах?",a:["16","18","21","25"],c:1}
+];
+const $=id=>document.getElementById(id);let i=0,s=0;
+function show(){
+ $("next").hidden=true;$("a").innerHTML="";
+ if(i>=Q.length){$("n").textContent="";$("q").textContent=`Результат: ${s} из ${Q.length}`;$("next").textContent="Заново";$("next").hidden=false;return}
+ const x=Q[i];$("n").textContent=`Вопрос ${i+1} из ${Q.length}`;$("q").textContent=x.q;$("next").textContent="Дальше";
+ x.a.forEach((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
+  [...$("a").children].forEach(e=>e.disabled=true);
+  $("a").children[x.c].className="ok";if(k===x.c)s++;else b.className="no";$("next").hidden=false};$("a").appendChild(b)});
+}
+$("next").onclick=()=>{if(i>=Q.length){i=0;s=0}else i++;show()};
+show();
+</script>
+</body>
+</html>
